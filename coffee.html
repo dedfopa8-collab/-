@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFFEE HOUSE | Меню кофейни и выпечки</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-image: linear-gradient(rgba(43, 30, 22, 0.75), rgba(43, 30, 22, 0.85)), url('coffes.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* КРУТОЙ СЧЁТЧИК ПРОСМОТРОВ В УГЛУ ЭКРАНА */
+        .views-counter {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ffcc;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #00ffcc;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .views-counter img {
+            height: 20px;
+            vertical-align: middle;
+        }
+        
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 20px 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0 0 10px 0;
+            color: #f3e5ab;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.4rem;
+            margin: 0 0 35px 0;
+            color: #e6ccb2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            background: #b07d62;
+            color: white;
+            text-decoration: none;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.2s ease;
+            border: 2px solid rgba(255,255,255,0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-btn:hover {
+            background: #f3e5ab;
+            color: #2b1e16;
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(243, 229, 171, 0.3);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #f3e5ab;
+            font-size: 2.2rem;
+            border-bottom: 3px solid rgba(243, 229, 171, 0.3);
+            padding-bottom: 10px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .stars-promo-block {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid #ffd700;
+            max-width: 600px;
+            margin: 60px auto 40px auto;
+            padding: 40px 20px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .rating-stars {
+            display: inline-flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .rating-stars span {
+            font-size: 3rem;
+            color: #4a3b32;
+            cursor: pointer;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        .rating-stars span:hover,
+        .rating-stars span:hover ~ span,
+        .rating-stars span.active,
+        .rating-stars span.active ~ span {
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+        
+        .stars-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            margin-top: 15px;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .stars-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.5);
+        }
+        
+        .dev-promo {
+            text-align: center;
+            margin-bottom: 100px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 10;
+        }
+        .dev-promo a {
+            color: #00ffcc;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px dashed #00ffcc;
+        }
+        .dev-promo a:hover {
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="hero">
+        <h1>☕ COFFEE HOUSE</h1>
+        <p>Лучший кофе и свежая выпечка</p>
+        
+        <div class="nav-buttons">
+            <a href="coffe.html" class="nav-btn">Кофе ☕</a>
+            <a href="bun.html" class="nav-btn">Выпечка 🥐</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Добро пожаловать в наше меню!</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #ddc6b1;">Выберите раздел выше, чтобы посмотреть интересующие вас позиции.</p>
+    </div>
+
+    <div class="stars-promo-block">
+        <h3 style="color: #ffd700; font-size: 1.6rem; margin: 0 0 15px 0;">Оцените наше приложение меню! ⭐</h3>
+        
+        <div class="rating-stars" id="star-rating">
+            <span data-value="5">★</span>
+            <span data-value="4">★</span>
+            <span data-value="3">★</span>
+            <span data-value="2">★</span>
+            <span data-value="1">★</span>
+        </div>
+        
+        <div style="margin-top: 10px;">
+            <button class="stars-btn" onclick="sendRating()">Отправить оценку</button>
+        </div>
+    </div>
+
+    <div class="dev-promo">
+        <p style="color: #e6ccb2;">Нужен такой же крутой сайт для вашего бизнеса? <a href="https://t.me/Oleksandr12347667" target="_blank">Напишите мне! 👨‍💻</a></p>
+    </div>
+
+    <script>
+        let currentRating = 0;
+        const stars = document.querySelectorAll('#star-rating span');
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                currentRating = parseInt(star.getAttribute('data-value'));
+                stars.forEach(s => s.classList.remove('active'));
+                star.classList.add('active');
+            });
+        });
+
+        function sendRating() {
+            if (currentRating === 0) {
+                alert("Пожалуйста, выберите количество звезд перед отправкой! 😊");
+            } else if (currentRating === 1 || currentRating === 2) {
+                alert("Ну и жмот! 🤨");
+            } else if (currentRating === 3) {
+                alert("Спасибо за отзыв!\n_______________________");
+            } else {
+                alert("Спасибо за вашу оценку в " + currentRating + " из 5 звезд! Нам очень приятно! ❤️☕");
+            }
+        }
+
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const numFlakes = 100;
+        const flakes = [];
+        for (let i = 0; i < numFlakes; i++) {
+            flakes.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1, d: Math.random() * numFlakes, speed: Math.random() * 1 + 0.5 });
+        }
+
+        function drawFlakes() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            for (let i = 0; i < numFlakes; i++) {
+                const f = flakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            moveFlakes();
+        }
+
+        function moveFlakes() {
+            for (let i = 0; i < numFlakes; i++) {
+                const f = flakes[i];
+                f.y += f.speed;
+                f.x += Math.sin(f.d) * 0.5;
+                if (f.y > height) { flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed }; }
+            }
+        }
+        setInterval(drawFlakes, 25);
+    </script>
+</body>
+</html>

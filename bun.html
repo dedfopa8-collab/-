@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFFEE HOUSE | Выпечка</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-image: linear-gradient(rgba(30, 20, 15, 0.75), rgba(30, 20, 15, 0.85)), url('v1'), url('v1.jpg'), url('v1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+        .hero { text-align: center; padding: 60px 20px 20px 20px; position: relative; z-index: 10; }
+        .hero h1 { font-size: 3rem; color: #f3e5ab; margin: 0 0 10px 0; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .back-btn {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            color: #f3e5ab;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid #f3e5ab;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+        .back-btn:hover { background: #f3e5ab; color: #1e140f; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; margin-bottom: 40px; position: relative; z-index: 10; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } }
+        .menu-item { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(5px); padding: 20px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; align-items: center; }
+        .item-info h3 { margin: 0 0 6px 0; font-size: 1.3rem; color: #f3e5ab; }
+        .item-info p { margin: 0; color: #ddc6b1; font-size: 0.95rem; }
+        .item-price { font-size: 1.25rem; font-weight: bold; color: #ffb703; margin-left: 15px; }
+        
+        .order-promo { max-width: 900px; margin: 40px auto 80px auto; padding: 0 20px; text-align: center; position: relative; z-index: 10; }
+        .order-btn { display: inline-block; background: #2ecc71; color: white; text-decoration: none; padding: 15px 35px; font-size: 1.2rem; font-weight: bold; border-radius: 50px; box-shadow: 0 5px 20px rgba(46, 204, 113, 0.4); transition: all 0.2s; }
+        .order-btn:hover { transform: scale(1.05); background: #27ae60; box-shadow: 0 8px 25px rgba(46, 204, 113, 0.6); }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="hero">
+        <a href="coffee.html" class="back-btn">⬅ Назад в главное меню</a>
+        <h1>Виды булочек и выпечки 🥐</h1>
+    </div>
+
+    <div class="container">
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="item-info"><h3>Круассан</h3><p>Классический, с миндалем или шоколадом.</p></div>
+                <div class="item-price">60 грн</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><h3>Синнабон</h3><p>Булочка с корицей и крем-чизом.</p></div>
+                <div class="item-price">75 грн</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><h3>Улитка</h3><p>С изюмом или заварным кремом.</p></div>
+                <div class="item-price">55 грн</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><h3>Датская булочка</h3><p>С ягодами или фруктами.</p></div>
+                <div class="item-price">70 грн</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><h3>Бриошь</h3><p>Мягкая сдобная булочка.</p></div>
+                <div class="item-price">40 грн</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info"><h3>Плетенка</h3><p>С маком или орехами.</p></div>
+                <div class="item-price">50 грн</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-promo">
+        <a href="https://t.me/Oleksandr12347667" class="order-btn" target="_blank">Нужен вам сайт? Напишите мне! 👨‍💻</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const numFlakes = 100;
+        const flakes = [];
+        for (let i = 0; i < numFlakes; i++) {
+            flakes.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1, d: Math.random() * numFlakes, speed: Math.random() * 1 + 0.5 });
+        }
+
+        function drawFlakes() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.beginPath();
+            for (let i = 0; i < numFlakes; i++) {
+                const f = flakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            moveFlakes();
+        }
+
+        function moveFlakes() {
+            for (let i = 0; i < numFlakes; i++) {
+                const f = flakes[i];
+                f.y += f.speed;
+                f.x += Math.sin(f.d) * 0.5;
+                if (f.y > height) { flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed }; }
+            }
+        }
+        setInterval(drawFlakes, 25);
+    </script>
+</body>
+</html>
